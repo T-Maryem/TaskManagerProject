@@ -1,0 +1,50 @@
+    <!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard</title>
+</head>
+
+<body>
+
+<h1 id="dashboardTitle">
+Task Dashboard
+</h1>
+
+<form action="/add" method="post">
+
+<input
+id="taskInput"
+name="task"
+placeholder="Enter Task">
+
+<button
+id="addTaskBtn"
+type="submit">
+Add Task
+</button>
+
+</form>
+
+<h2>Tasks</h2>
+
+<ul>
+
+{% for task in tasks %}
+
+<li>
+{{ task }}
+
+<a href="/delete/{{loop.index0}}">
+Delete
+</a>
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</body>
+
+</html>
